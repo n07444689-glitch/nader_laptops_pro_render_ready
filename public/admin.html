@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المؤسس — NADER LAPTOPS</title><link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-page"><div class="bg"></div>
+<div id="login" class="login-wrap"><div class="login-card"><div class="brand">NADER <span>LAPTOPS</span></div><h1>دخول المؤسس</h1><p>لوحة تحكم المتجر والمخزون والإحصائيات.</p><input id="password" type="password" placeholder="كلمة مرور المؤسس"><button onclick="login()">دخول آمن</button><div id="loginMsg"></div></div></div>
+<div id="dashboard" class="hidden">
+<header class="topbar"><a class="brand" href="/">NADER <span>LAPTOPS</span></a><button class="ghost" onclick="logout()">خروج</button></header>
+<main>
+<section class="admin-head"><div><p class="eyebrow">OWNER CONTROL CENTER</p><h1>لوحة المؤسس</h1><p>أي تعديل هنا يُحفظ في قاعدة البيانات ويصل للزوار المتصلين لحظيًا.</p></div><span id="wsState" class="pill">● realtime</span></section>
+<section class="dash-stats">
+<div><b id="active">0</b><span>متصل الآن</span></div><div><b id="views">0</b><span>مشاهدة</span></div><div><b id="todayViews">0</b><span>مشاهدة اليوم</span></div><div><b id="orders">0</b><span>طلبات اليوم</span></div><div><b id="sales">0</b><span>مبيعات اليوم</span></div>
+</section>
+<div class="admin-grid">
+<section class="panel"><div class="panel-title"><h2>المخزون والمنتجات</h2><button onclick="loadProducts()">تحديث</button></div><div id="productsAdmin"></div></section>
+<section class="panel"><div class="panel-title"><h2>آخر الطلبات</h2><button onclick="loadOrders()">تحديث</button></div><div id="ordersAdmin"></div></section>
+</div>
+</main></div>
+<div id="editModal" class="modal hidden"><div class="modal-card wide"><button class="close" onclick="closeEdit()">×</button><h2>تعديل المنتج</h2><form id="editForm" onsubmit="saveProduct(event)"><input type="hidden" id="editId"><label>الاسم<input id="editName" required></label><div class="form-row"><label>السعر<input id="editPrice" type="number" required></label><label>المخزون<input id="editStock" type="number" required></label></div><div class="form-row"><label>RAM<input id="editRam" type="number"></label><label>SSD GB<input id="editStorage" type="number"></label></div><label>المعالج<input id="editProcessor"></label><label>رابط الصورة<input id="editImage"></label><button type="submit">حفظ ونشر فورًا</button></form></div></div>
+<script src="/admin.js"></script>
+</body></html>
